@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIKRISA INTERNATIONAL SCHOOL — Gudu-Apo, Abuja | Demo by Codefuxion</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}body{background:#F6F9FF;color:#101828}
+:root{--navy:#0A1F4D;--royal:#1D4ED8;--gold:#FFB800;--green:#0F9D58;--orange:#FF6B00}
+a{text-decoration:none;color:inherit}button{cursor:pointer;border:0}input,select,textarea{outline:none}
+.top{background:var(--navy);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;font-size:12px;flex-wrap:wrap;gap:6px}.top b{color:var(--gold)}
+.wrap{max-width:1180px;margin:auto;padding:0 14px}
+header{position:sticky;top:0;z-index:90;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;box-shadow:0 4px 20px #0001}
+.logo{display:flex;gap:10px;align-items:center}.lm{width:52px;height:52px;background:var(--navy);color:#fff;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:22px}.lm span{color:var(--gold)}
+.logo h1{font-family:Fraunces,serif;font-size:22px;line-height:1;letter-spacing:-.5px}.logo h1 i{color:var(--royal);font-style:normal}.logo p{font-size:10px;letter-spacing:2px;font-weight:800;color:#666}
+nav{display:flex;gap:6px;flex-wrap:wrap}.navbtn{padding:10px 13px;border-radius:999px;background:#F2F4F7;font-weight:700;font-size:13px}.navbtn.on{background:var(--navy);color:#fff}.cta{background:var(--orange);color:#fff!important}
+.page{display:none}.page.on{display:block}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin:16px 0}
+.heroL{background:var(--navy);color:#fff;border-radius:28px;padding:28px;position:relative;overflow:hidden}.heroL h2{font-family:Fraunces,serif;font-size:50px;line-height:.95;letter-spacing:-1px}.heroL h2 span{color:var(--gold)}.heroL p{color:#CBD5E1;line-height:1.6;margin:14px 0}
+.btn{padding:13px 18px;border-radius:999px;font-weight:800;font-size:14px}.bO{background:var(--orange);color:#fff}.bW{background:#fff;color:#111}.bGold{background:var(--gold);color:#111}.bG{background:var(--green);color:#fff}.bN{background:var(--navy);color:#fff}
+.heroR{border-radius:28px;overflow:hidden;position:relative;min-height:380px}.heroR img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.float{position:absolute;left:14px;right:14px;bottom:14px;background:#fff;border-radius:18px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.badges span{background:#ffffff1a;padding:7px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.stat{background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:16px;text-align:center}.stat b{font-size:24px;color:var(--navy)}
+h3.sec{font-family:Fraunces,serif;font-size:30px;margin:20px 0 4px}.sub{color:#667085;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border-radius:22px;overflow:hidden;border:1px solid #E5E7EB}.card img{width:100%;height:165px;object-fit:cover}.cb{padding:15px}.cb h4{font-size:17px}.cb p{color:#667085;font-size:13px;line-height:1.5;margin:6px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{background:#fff;border-radius:22px;padding:20px;border:1px solid #E5E7EB}.box h4{font-size:19px;margin-bottom:6px}.box p{color:#667085;font-size:14px;line-height:1.6}.box input,.box select,.box textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #D0D5DD;margin:6px 0;background:#F9FAFB}
+.pill{padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800;display:inline-block}.green{background:#D1FADF;color:#0F7A44}.goldb{background:#FEF0C7;color:#B54708}.blueb{background:#D1E9FF;color:#1849A9}.redb{background:#FEE4E2;color:#B42318}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.step{flex:1;min-width:110px;background:#F2F4F7;border-radius:14px;padding:12px;text-align:center;font-size:12px}.step.on{background:var(--green);color:#fff}.step b{display:block;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;text-align:left;border-bottom:1px solid #eee}th{background:#F2F4F7}
+.modal{position:fixed;inset:0;background:#00000080;display:none;place-items:center;z-index:300;padding:14px}.modal.open{display:grid}.sheet{background:#fff;width:100%;max-width:580px;max-height:92vh;overflow:auto;border-radius:22px;padding:20px}
+.bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 10px 10px 18px;border-radius:999px;display:flex;gap:12px;align-items:center;box-shadow:0 15px 30px #0003;z-index:200;white-space:nowrap}.bar button{background:var(--orange);color:#fff;padding:11px 16px;border-radius:999px;font-weight:800}
+.banner{background:#FFFAEB;border:1px solid #FEDF89;padding:13px 16px;border-radius:14px;margin:12px 0}
+.portal{display:grid;grid-template-columns:260px 1fr;gap:14px}.side{background:var(--navy);color:#fff;border-radius:22px;padding:18px}.side button{display:block;width:100%;text-align:left;padding:12px;border-radius:12px;background:transparent;color:#fff;font-weight:700;margin:4px 0}.side button.on{background:#fff;color:#111}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.kpi div{background:#F2F4F7;border-radius:16px;padding:14px;text-align:center}
+footer{background:var(--navy);color:#fff;margin-top:30px;padding:28px 14px;text-align:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.heroL h2{font-size:36px}.grid3,.two,.stats,.portal{grid-template-columns:1fr}.kpi{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><span>📍 Plot 1093 Joseph Gomwalk Street, Gudu-Apo, Abuja</span><span>📞 +234 903 045 4197 • ✉️ dikrisaschoolabuja@yahoo.com • ⭐ DEMO BY CODEFUXION</span></div>
+<div class="wrap">
+<header><div class="logo"><div class="lm">D<span>🎓</span></div><div><h1>DIKRISA <i>INTERNATIONAL</i></h1><p>SCHOOL • GUDU-APO, ABUJA</p></div></div>
+<nav><button class="navbtn on" data-p="home" onclick="go('home')">Home</button><button class="navbtn" data-p="about" onclick="go('about')">About</button><button class="navbtn" data-p="admission" onclick="go('admission')">Admission</button><button class="navbtn" data-p="portal" onclick="go('portal')">Parent Portal</button><button class="navbtn" data-p="fees" onclick="go('fees')">Fees & Results</button><button class="navbtn cta" onclick="go('admission')">Apply Now →</button></nav></header>
+
+<!-- HOME -->
+<div id="home" class="page on">
+<section class="hero"><div class="heroL"><span style="background:#FFB800;color:#111;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800">🏆 BEST INNOVATIVE SCHOOL • BEST IN CHARACTER 2024</span>
+<h2 style="margin-top:14px">Where Every Child<br><span>Thrives.</span><br>Learns. Leads.</h2>
+<p>British + Nigerian Curriculum • Small Classes • 21st Century Digital Learning • Coding, Robotics, Music & Sports. From Creche to Secondary — in safe, serene Gudu-Apo.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn bO" onclick="go('admission')">Apply For Admission →</button><button class="btn bW" onclick="go('portal')">Check Results / Portal</button><button class="btn bGold" onclick="bookTour()">Book School Tour</button></div>
+<div class="badges"><span>✅ Admission Open 2025/2026</span><span>🇬🇧 British</span><span>🇳🇬 Nigerian</span><span>🌍 Cambridge / IB Ready</span></div></div>
+<div class="heroR"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1000&q=80"><div class="float"><div><small>🎓 ADMISSION OPEN</small><br><b>Creche • Nursery • Primary • Secondary</b><br><small>Less pupils per class = Personal attention</small></div><button class="btn bO" onclick="go('admission')">Apply</button></div></div></section>
+
+<div class="stats"><div class="stat"><b>98%</b><br><small>Parent Satisfaction</small></div><div class="stat"><b>12 : 1</b><br><small>Student : Teacher</small></div><div class="stat"><b>20+</b><br><small>Clubs & Activities</small></div><div class="stat"><b>100%</b><br><small>Digital Results</small></div></div>
+
+<div class="banner">🎉 <b>CHRISTMAS ADMISSION OFFER:</b> Apply before Jan 10 — <b>50% OFF Admission Form + FREE School Tour + FREE Assessment.</b> <button class="btn bO" style="padding:8px 14px;margin-left:8px" onclick="go('admission')">Claim Offer</button></div>
+
+<h3 class="sec">Our Programmes</h3><p class="sub">Tap any programme to see details.</p>
+<div class="grid3">
+<div class="card"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=700&q=80"><div class="cb"><span class="pill blueb">EARLY YEARS</span><h4>Creche & Nursery</h4><p>Play-based learning, early literacy, numeracy, sensory play, phonics, creativity.</p><b>₦50,000 – ₦150,000 / term</b><br><button class="btn bN" style="margin-top:10px" onclick="applyFor('Creche / Nursery')">Apply →</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&q=80"><div class="cb"><span class="pill green">PRIMARY</span><h4>Primary School</h4><p>Reading, Writing, Maths, Science, ICT, Coding, Arts, French, Moral Education.</p><b>₦150,000 – ₦220,000 / term</b><br><button class="btn bN" style="margin-top:10px" onclick="applyFor('Primary')">Apply →</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80"><div class="cb"><span class="pill goldb">SECONDARY</span><h4>Secondary / College</h4><p>British + Nigerian, WAEC / IGCSE prep, Leadership, Career Guidance, STEM.</p><b>₦220,000 – ₦300,000 / term</b><br><button class="btn bN" style="margin-top:10px" onclick="applyFor('Secondary')">Apply →</button></div></div>
+</div>
+
+<div class="two" style="margin-top:16px">
+<div class="box"><h4>🌟 Why Parents Choose Dikrisa</h4><p>✓ Less pupils — one-on-one attention<br>✓ CCTV + Safe & Secure Campus<br>✓ Qualified, Caring Teachers<br>✓ Coding & Robotics from Early Years<br>✓ Swimming, Sports, Music, Dance & Drama<br>✓ Effective Communication — Parents always updated<br>✓ Sibling Discount Available</p></div>
+<div class="box"><h4>📣 Latest News & Announcements</h4><p><b>🎄 Christmas Carol & End of Term Party — Dec 18</b><br>All parents invited. Performance by pupils.<br><br><b>📚 2nd Term Resumes — Jan 12, 2026</b><br>Admission open. Apply online in 3 mins.<br><br><b>🏆 Dikrisa Wins Best Innovative School 2024</b><br>Thank you parents & teachers!</p><button class="btn bO" onclick="alert('News page — in full site, this is managed from Admin Dashboard')">Read All News →</button></div>
+</div>
+
+<h3 class="sec">Life at Dikrisa</h3>
+<div class="grid3">
+<div class="card"><img src="https://images.unsplash.com/photo-1596496181848-3091d4878b24?w=700&q=80"><div class="cb"><h4>💻 ICT & Coding Lab</h4><p>Computers, Robotics, Scratch, Python for kids.</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=700&q=80"><div class="cb"><h4>🏊 Swimming & Sports</h4><p>Football, Basketball, Athletics, Swimming.</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=700&q=80"><div class="cb"><h4>🎵 Music, Dance & Drama</h4><p>Choir, Piano, Cultural Dance, Drama Club.</p></div></div>
+</div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page">
+<h3 class="sec">About Dikrisa International School</h3>
+<div class="two"><div class="box"><h4>Our Vision</h4><p>To empower every child with knowledge, character, and global skills needed to excel in a rapidly changing world.</p><h4 style="margin-top:14px">Our Mission</h4><p>To provide a modern international education that inspires critical thinking, creativity, confidence, and leadership in every learner.</p><h4 style="margin-top:14px">Message from the Director</h4><p><i>"At Dikrisa, your child is not just a number. We know every child by name, by strength, and by dream. Welcome to our family."</i><br><b>— Mrs. Ugo Kalu, Director</b></p></div>
+<div class="box"><h4>📍 Visit Us</h4><p>Plot 1093 Joseph Gomwalk Street, Gudu-Apo, Abuja<br>Next right turn after Maple Supermarket, before ECOWAS Court.<br><br>⏰ Mon – Fri: 8am – 4pm • Sat: 9am – 1pm<br>📞 +234 903 045 4197<br>✉️ dikrisaschoolabuja@yahoo.com</p><button class="btn bG" style="width:100%;margin-top:10px" onclick="window.open('https://maps.google.com/?q=Dikrisa+International+School+Gudu+Abuja','_blank')">📍 Open in Google Maps</button><button class="btn bN" style="width:100%;margin-top:8px" onclick="bookTour()">Book a Tour →</button></div></div>
+</div>
+
+<!-- ADMISSION -->
+<div id="admission" class="page">
+<h3 class="sec">📝 Online Admission — Apply in 3 Minutes</h3><p class="sub">No paper. No queue. Fill → Submit → Get Admission Number instantly on WhatsApp.</p>
+<div class="steps"><div class="step on"><b>1</b>Fill Form</div><div class="step"><b>2</b>Assessment</div><div class="step"><b>3</b>Offer Letter</div><div class="step"><b>4</b>Pay Fees Online</div></div>
+<div class="two"><div class="box"><h4>Admission Form</h4>
+<input id="aChild" placeholder="Child Full Name"><input id="aDob" type="date" placeholder="Date of Birth">
+<select id="aClass"><option>Creche</option><option>Nursery 1</option><option>Nursery 2</option><option>Primary 1</option><option>Primary 2</option><option>Primary 3</option><option>Primary 4</option><option>Primary 5</option><option>Primary 6</option><option>JSS 1</option><option>JSS 2</option><option>JSS 3</option><option>SSS 1</option><option>SSS 2</option><option>SSS 3</option></select>
+<input id="aParent" placeholder="Parent / Guardian Name"><input id="aPhone" placeholder="Parent Phone / WhatsApp"><input id="aEmail" placeholder="Parent Email">
+<textarea id="aNote" placeholder="Anything we should know? Allergies, previous school, etc."></textarea>
+<button class="btn bO" style="width:100%" onclick="submitAdmission()">Submit Application → Get Admission No.</button><div id="admResult"></div></div>
+<div class="box"><h4>✅ What Happens Next?</h4><p>1. You get <b>Admission No. e.g DIK-2026-0841</b> instantly<br>2. School calls you for <b>FREE Assessment</b><br>3. You get <b>Offer Letter</b> by WhatsApp / Email<br>4. Pay fees online — Paystack / Transfer — get receipt<br>5. Child resumes — uniform, books, portal login given</p><div style="background:#FFFAEB;border-radius:14px;padding:12px;margin-top:12px"><b>🎁 Christmas Offer:</b><br>Admission Form: <s>₦10,000</s> <b>₦5,000</b> (50% OFF)<br>Sibling Discount: 10% OFF</div><h4 style="margin-top:14px">Documents Needed</h4><p>• Birth Certificate • 2 Passport Photos<br>• Previous School Report (if any) • Immunization Card</p></div></div>
+</div>
+
+<!-- PORTAL -->
+<div id="portal" class="page">
+<h3 class="sec">🔐 Smart Parent / Student Portal — Demo</h3><p class="sub">Demo Login: Parent ID <b>DIK-2026-0841</b> • Password: <b>demo123</b> — Click Login to see live portal.</p>
+<div class="portal"><div class="side"><h3 style="font-family:Fraunces">Dikrisa Portal</h3><p style="font-size:12px;color:#CBD5E1;margin:6px 0 14px">Parent: Mrs. Adaeze O.<br>Child: Chiamaka O. • Primary 4</p>
+<button class="on" onclick="portalTab('dash',this)">📊 Dashboard</button><button onclick="portalTab('results',this)">📝 Results</button><button onclick="portalTab('fees',this)">💳 Fees</button><button onclick="portalTab('attend',this)">✅ Attendance</button><button onclick="portalTab('assign',this)">📚 Assignments</button><button onclick="portalTab('cbt',this)">💻 CBT / E-Learning</button><div style="background:#ffffff1a;border-radius:12px;padding:12px;margin-top:14px;font-size:12px;line-height:1.6"><b>🔔 Notifications</b><br>• Result is ready! Term 2<br>• Fee balance: ₦45,000<br>• PTA Meeting: Sat 10am</div></div>
+<div><div id="p-dash" class="pTab"><div class="kpi"><div><b>92%</b><br><small>Average Score</small></div><div><b>96%</b><br><small>Attendance</small></div><div><b>A</b><br><small>Conduct</small></div></div>
+<div class="box"><h4>Welcome back, Mrs. Adaeze 👋</h4><p>Chiamaka is doing excellently! Top 3 in class. Her result for 2nd Term is ready. Fee balance is ₦45,000 — pay online in 1 minute.</p><button class="btn bO" onclick="portalTab('results',null)">View Result →</button> <button class="btn bG" onclick="portalTab('fees',null)">Pay Fees →</button></div></div>
+<div id="p-results" class="pTab" style="display:none"><div class="box"><h4>📝 2nd Term Result — Chiamaka O. • Primary 4</h4><table><tr><th>Subject</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th></tr><tr><td>Maths</td><td>38</td><td>58</td><td>96</td><td>A</td></tr><tr><td>English</td><td>36</td><td>55</td><td>91</td><td>A</td></tr><tr><td>Science</td><td>37</td><td>54</td><td>91</td><td>A</td></tr><tr><td>ICT / Coding</td><td>39</td><td>59</td><td>98</td><td>A*</td></tr><tr><td>French</td><td>34</td><td>50</td><td>84</td><td>B</td></tr></table><p style="margin-top:10px"><b>Position:</b> 2nd out of 18 • <b>Remark:</b> Excellent! Keep it up.</p><button class="btn bN" onclick="alert('Downloading PDF Report Card... DIK-2026-0841-Report.pdf')">⬇ Download Report Card (PDF)</button></div></div>
+<div id="p-fees" class="pTab" style="display:none"><div class="box"><h4>💳 Fees — 2nd Term</h4><p>Tuition: ₦180,000 • Books: ₦25,000 • Uniform: ₦15,000<br><b>Total:</b> ₦220,000 • <b>Paid:</b> ₦175,000 • <b>Balance:</b> <span style="color:red"><b>₦45,000</b></span></p><button class="btn bG" style="width:100%;margin-top:10px" onclick="payFees()">Pay ₦45,000 Online — Paystack</button><p style="font-size:12px;margin-top:8px">Receipt auto-generated + sent to WhatsApp / Email.</p></div></div>
+<div id="p-attend" class="pTab" style="display:none"><div class="box"><h4>✅ Attendance — January</h4><p>Present: 19 days • Absent: 1 day • Late: 0<br><b>Attendance: 96%</b> — Excellent!</p><div style="background:#eee;height:12px;border-radius:999px;overflow:hidden"><div style="width:96%;height:100%;background:#0F9D58"></div></div></div></div>
+<div id="p-assign" class="pTab" style="display:none"><div class="box"><h4>📚 Assignments</h4><p>• Maths: Page 42, Q1-10 — Due Fri<br>• English: Write a story about Christmas — Due Mon<br>• Coding: Build a Scratch game — Due Wed</p><button class="btn bN" onclick="alert('Assignment submitted! Teacher will mark it.')">Submit Assignment →</button></div></div>
+<div id="p-cbt" class="pTab" style="display:none"><div class="box"><h4>💻 CBT Practice — Maths Quiz</h4><p><b>Q1: 12 x 8 = ?</b></p><button class="btn bW" style="border:1px solid #ddd" onclick="alert('Correct! 96 ✅')">96</button> <button class="btn bW" style="border:1px solid #ddd" onclick="alert('Try again!')">86</button> <button class="btn bW" style="border:1px solid #ddd" onclick="alert('Try again!')">108</button><p style="margin-top:10px">Students practice WAEC / IGCSE style CBT online.</p></div></div>
+</div></div>
+<div class="two" style="margin-top:14px"><div class="box"><h4>👩‍🏫 Teacher Dashboard (Demo)</h4><p>Teachers login → Enter scores → System auto-calculates total, grade, position → Result published to parents instantly. No manual calculation.</p><button class="btn bN" onclick="alert('Teacher Demo: Enter CA + Exam → Auto Grade A/B/C + Position')">Open Teacher Demo</button></div>
+<div class="box"><h4>👑 Admin Dashboard (Demo)</h4><p>Principal / Admin sees: Total Students, Fees Collected, Admissions Today, Attendance, Staff, Announcements. All in one place.</p><button class="btn bN" onclick="alert('Admin Demo: 342 Students • ₦4.2M Fees This Term • 18 New Admissions')">Open Admin Demo</button></div></div>
+</div>
+
+<!-- FEES -->
+<div id="fees" class="page">
+<h3 class="sec">💳 Fees & Results — How It Works</h3>
+<div class="two"><div class="box"><h4>Pay Fees Online</h4><p>Parents pay with Card, Transfer, or USSD via Paystack. Receipt is instant. Bursar sees payment in dashboard.</p><input id="feeAmount" type="number" placeholder="Amount e.g 45000"><button class="btn bG" style="width:100%" onclick="payFees2()">Pay Now — Paystack Demo</button></div>
+<div class="box"><h4>Check Result</h4><p>Enter Student ID to check result.</p><input id="resId" placeholder="e.g DIK-2026-0841" value="DIK-2026-0841"><button class="btn bN" style="width:100%" onclick="go('portal');portalTab('results',null)">Check Result →</button></div></div>
+</div>
+
+</div><!-- /wrap -->
+<div class="bar" onclick="go('admission')"><span>🎓 Admission Open • <b>50% OFF Form</b> • Gudu-Apo</span><button>Apply Now →</button></div>
+
+<div class="modal" id="tourModal"><div class="sheet"><div style="display:flex;justify-content:space-between"><h3>Book School Tour</h3><button onclick="closeTour()" style="background:#eee;padding:8px 12px;border-radius:999px">✕</button></div><input id="tourName" placeholder="Your Name" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:10px 0"><input id="tourPhone" placeholder="Phone / WhatsApp" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd"><input id="tourDate" type="date" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:10px 0"><button class="btn bO" style="width:100%" onclick="sendTour()">Book Tour via WhatsApp →</button></div></div>
+
+<footer><h2 style="font-family:Fraunces">DIKRISA INTERNATIONAL SCHOOL 🎓</h2><p style="margin:8px 0">Plot 1093 Joseph Gomwalk Street, Gudu-Apo, Abuja • British + Nigerian Curriculum</p><p><b>+234 903 045 4197 • dikrisaschoolabuja@yahoo.com</b></p><p style="font-size:12px;color:#aaa;margin-top:10px">Demo Website by Codefuxion — +234 704 936 5202 • https://codefuxion.github.io • Full Smart School Portal: Admission, Results, Fees, CBT, Parent App</p></footer>
+
+<script>
+function go(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));document.getElementById(p).classList.add('on');document.querySelectorAll('.navbtn').forEach(t=>t.classList.toggle('on',t.dataset.p===p));window.scrollTo({top:0,behavior:'smooth'})}
+function applyFor(cls){document.getElementById('aClass').value=cls;go('admission');alert(`You selected ${cls}. Fill the form — 3 mins only.`)}
+function submitAdmission(){let child=document.getElementById('aChild').value||"Chiamaka Okafor";let cls=document.getElementById('aClass').value;let no="DIK-2026-"+Math.floor(1000+Math.random()*9000);let msg=`Hello Dikrisa! New Admission Application%0AChild: ${child}%0AClass: ${cls}%0AParent: ${document.getElementById('aParent').value}%0APhone: ${document.getElementById('aPhone').value}%0AAdmission No: ${no}`;document.getElementById('admResult').innerHTML=`<div style="background:#D1FADF;padding:14px;border-radius:12px;margin-top:12px"><b>✅ Application Submitted!</b><br>Admission No: <b>${no}</b><br>Child: ${child} • Class: ${cls}<br>School will call you for FREE Assessment. Check WhatsApp for confirmation.</div>`;window.open(`https://wa.me/2349030454197?text=${msg}`,'_blank')}
+function bookTour(){document.getElementById('tourModal').classList.add('open')}
+function closeTour(){document.getElementById('tourModal').classList.remove('open')}
+function sendTour(){let n=document.getElementById('tourName').value||"Parent";window.open(`https://wa.me/2349030454197?text=${encodeURIComponent(`Hello Dikrisa! I want to book a School Tour\nName: ${n}\nPhone: ${document.getElementById('tourPhone').value}\nDate: ${document.getElementById('tourDate').value}`)}`,'_blank');closeTour();alert("Tour booked! School will confirm on WhatsApp.")}
+function portalTab(id,btn){document.querySelectorAll('.pTab').forEach(e=>e.style.display='none');document.getElementById('p-'+id).style.display='block';if(btn){document.querySelectorAll('.side button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}}
+function payFees(){alert("💳 Paystack Demo\nAmount: ₦45,000\nTest Card: 4084 0840 8408 4081\nIn live site: Real payment + instant receipt + Bursar dashboard update.");}
+function payFees2(){let amt=document.getElementById('feeAmount').value||45000;alert(`💳 Paystack Demo\nPaying ₦${amt} for Dikrisa fees.\nReceipt will be sent to WhatsApp + Email instantly.`)}
+</script></body></html>
